@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shash 💖</title>
+
+<style>
+html, body{
+margin:0;
+padding:0;
+height:100%;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+color:white;
+overflow:hidden;
+}
+
+.container{
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:15px;
+position:relative;
+z-index:2;
+}
+
+.card{
+background:rgba(0,0,0,0.6);
+padding:25px;
+border-radius:20px;
+width:100%;
+max-width:420px;
+max-height:90vh;
+overflow:auto;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:25px;
+margin:8px;
+font-size:15px;
+cursor:pointer;
+}
+
+#yesBtn{
+background:#ff4d6d;
+color:white;
+}
+
+#noBtn{
+background:#ddd;
+color:black;
+}
+
+.giftBtn{
+background:#ff4d6d;
+color:white;
+display:block;
+width:80%;
+margin:10px auto;
+}
+
+.backBtn{
+background:#222;
+color:white;
+}
+
+.bigText{
+font-size:28px;
+font-weight:bold;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:20px;
+animation:floatUp linear forwards;
+z-index:1;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(1); opacity:1;}
+100%{transform:translateY(-10vh) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card" id="card">
+<h2>Hi Shash 💖</h2>
+<p>Will you be my Valentine? 🌹</p>
+<button id="yesBtn" onclick="yesClicked()">YES 💘</button>
+<button id="noBtn" onclick="teaseNo()">NO 🙅‍♂️</button>
+</div>
+</div>
+
+<audio id="music" loop></audio>
+
+<script>
+
+let teaseMessages=[
+"Nice try 😜",
+"Ohhh you almost had it 😂",
+"Catching me? Impossible 😏",
+"Still trying? 😝"
+];
+
+let giftsOpened=0;
+let heartsStarted=false;
+
+function setBackground(image){
+document.body.style.backgroundImage="url('"+image+"')";
+document.body.style.backgroundSize="contain";
+document.body.style.backgroundRepeat="no-repeat";
+document.body.style.backgroundPosition="center center";
+}
+
+function teaseNo(){
+let btn=document.getElementById("noBtn");
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+btn.style.position="absolute";
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+btn.innerText=teaseMessages[Math.floor(Math.random()*teaseMessages.length)];
+}
+
+/* LOTS OF HEARTS */
+function startHearts(){
+if(heartsStarted) return;
+heartsStarted=true;
+
+setInterval(()=>{
+for(let i=0;i<5;i++){   // 5 hearts every interval
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+},300); // fast hearts
+}
+
+function yesClicked(){
+
+setBackground("photos/herphoto.jpg");
+
+let music=document.getElementById("music");
+music.src="songs/song1.mp3";
+music.play();
+
+startHearts();
+
+document.getElementById("card").innerHTML=`
+<h3>Hey Princess 💖</h3>
+<p style="text-align:left;">
+I don’t need a long intro You already know you’re special to me...
+</p>
+<button class="giftBtn" onclick="showGifts()">Continue 💖</button>
+`;
+}
+
+function showGifts(){
+let finalButton = giftsOpened>=3 
+? `<button class="giftBtn" onclick="showFinal()">Open Final Surprise 💌</button>` 
+: "";
+
+document.getElementById("card").innerHTML=`
+<h2>Choose your gifts 🎁</h2>
+<button class="giftBtn" onclick="openGift(1)">Mysore Trip 🌄</button>
+<button class="giftBtn" onclick="openGift(2)">Special Massage 💆‍♀️</button>
+<button class="giftBtn" onclick="openGift(3)">Extra Days Together 💕</button>
+${finalButton}
+`;
+}
+
+function openGift(num){
+
+let music=document.getElementById("music");
+
+if(num===1){
+setBackground("photos/gift1.jpg");
+music.src="songs/song2.mp3";
+music.play();
+showGiftPage("Mysore Trip 🌄 Just you and me making memories.");
+}
+
+if(num===2){
+setBackground("photos/gift2.jpg");
+showGiftPage("Full Body Massage by Mr Rohan 😌 Certified professional service.");
+}
+
+if(num===3){
+setBackground("photos/gift3.jpg");
+music.src="songs/song3.mp3";
+music.play();
+showGiftPage("Three extra days with me 🥰");
+}
+
+giftsOpened++;
+}
+
+function showGiftPage(message){
+document.getElementById("card").innerHTML=`
+<h2>Your Surprise 💝</h2>
+<p>${message}</p>
+<button class="backBtn" onclick="showGifts()">⬅ Go Back</button>
+`;
+}
+
+function showFinal(){
+setBackground("photos/final.jpg");
+document.getElementById("card").innerHTML=`
+<div class="bigText">I LOVE U SHASH ❤️</div>
+<p>We will always be bestfriends even if we don’t have what we have now 💞</p>
+`;
+}
+
+</script>
+
+</body>
+</html>
